@@ -22,18 +22,27 @@ public:
 
     void drawNotConnected()
     {
-        this->displayEpd->setFont("t-md");
-        this->displayEpd->drawString(50, 210 , "WIFI Connection lost =(", LEFT);
-        this->displayEpd->drawBuffer(); 
+        drawError("WiFi connection failed", "Check router, signal and WiFi settings");
 
         Serial.println("Not connected to WIFI");
     }
 
-    void drawFetchError()
+    void drawError(const String &title, const String &details)
     {
+        memset(this->displayEpd->buffer(), 0xFF, EPD_WIDTH * EPD_HEIGHT / 2);
         this->displayEpd->setFont("t-md");
-        this->displayEpd->drawString(50, 210 , "Fetch error from server =(", LEFT);
-        this->displayEpd->drawBuffer(); 
+        this->displayEpd->drawString(40, 140, title, LEFT);
+        this->displayEpd->setFont("t-sm");
+        this->displayEpd->drawWrappedText(40, 230, details, EPD_WIDTH - 80, 3, 100);
+        this->displayEpd->drawString(40, 350,
+            String("Auto retry in ") + String(WX_IMMEDIATE_SLEEP_SECONDS) + " s", LEFT);
+        this->displayEpd->drawString(40, 400, "Press the reset button to retry now", LEFT);
+        this->displayEpd->drawBuffer();
+    }
+
+    void drawFetchError(const String &details)
+    {
+        drawError("Weather update failed", details);
 
         Serial.println("Fetch error from server");
     }

@@ -8,9 +8,9 @@ export function failedWeatherResult(): DeviceResultRequest {
   const locale = getLocale()
   const title = locale === 'en' ? 'Weather get failed, check your provider' : 'Ошибка получения погоды, проверьте провайдера'
   return {
-    sleepSeconds: 1000 * 60 * 10, // 10 minutes
+    sleepSeconds: 60 * 10, // seconds; devSleep below is in milliseconds
     blocks: {
-      total: 0,
+      total: 1,
       items: [{
         type: 'text',
         x: 5,

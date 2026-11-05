@@ -75,17 +75,15 @@ void setup()
 
   bool isConnected = modWifi.connect(WX_WIFI_SSID, WX_WIFI_PWD);
   if (!isConnected) {
-    // TODO add default rendering
     modDrawing.drawNotConnected();
     gotoSleep(WX_IMMEDIATE_SLEEP_SECONDS);
     return;
   }
 
   if (!handleRequestWeather()) {
-    // TODO: add redraw screen and make next request after 20 min
     Serial.println("Cannot observer new data from server, going to sleep");
     modWifi.disconnect();
-    modDrawing.drawFetchError();
+    modDrawing.drawFetchError(modRequest.getLastError());
     gotoSleep(WX_IMMEDIATE_SLEEP_SECONDS);
     return;
   }
@@ -110,9 +108,9 @@ void loopDev() {
   delay(sleepSeconds);
 
   if (!handleRequestWeather()) {
-    // TODO: add redraw screen and make next request after 20 min
     Serial.println("Cannot observer new data from server, going to sleep");
-    modDrawing.drawFetchError();
+    modDrawing.drawFetchError(modRequest.getLastError());
+    gotoSleep(WX_IMMEDIATE_SLEEP_SECONDS);
     return;
   }
   processResults();
