@@ -1,9 +1,9 @@
 import {WeatherAdapterErrors} from '@lw/core/errors'
-import {fetchRequest} from '@lw/infra/service/fetch-request'
 import {resultErr, resultOk} from '@repo/result'
 import ms, {StringValue} from 'ms'
 
 import {CacheFile} from '../../cache-file'
+import {fetchViaSocks} from "../../service/fetch-via-socks";
 
 import {MetNoWeatherValueObject} from "./types/met-no-weather.value-object";
 import {getForecastDays} from "./get-forecast-days";
@@ -48,7 +48,7 @@ export async function metNoWeatherCurrentAdapter(): PromiseResult<
 
   try {
     const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${process.env.WX_LAT}&lon=${process.env.WX_LON}`
-    const res = await fetch(url, {
+    const res = await fetchViaSocks(url, {
       headers: {
         'User-Agent': `${process.env.WX_USER_AGENT}`,
       },
